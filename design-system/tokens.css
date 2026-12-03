@@ -1,0 +1,147 @@
+/* BanglaCAT design system: tokens + base type.
+   Colours are the existing storefront palette (BCC_Frontend/src/store/styles/theme.css), names kept
+   so the two can share code. Dark mode flips on <html data-bs-theme="dark">, same switch as the store.
+   Brand black and yellow are constants in both themes.
+   Fonts load from a <link> in the page head (see index.html), not from here. */
+
+:root {
+  /* ---- Colour: brand ---- */
+  --bcat-black: #0c0905;
+  --bcat-yellow: #fab600;
+
+  /* ---- Colour: surfaces and text (light) ---- */
+  --bcat-ink: #1c1a17;
+  --bcat-muted: #6b6459;
+  --bcat-bg: #faf9f6;
+  --bcat-surface: #ffffff;
+  --bcat-line: #e5e0d5;
+  --bcat-edge: #6b6455; /* control borders: darker than --bcat-line so controls read as controls */
+
+  /* ---- Colour: status ---- */
+  --bcat-ok: #1a7f37;
+  --bcat-warn: #9a6700;
+  --bcat-bad: #cf222e;
+
+  /* ---- Type: families ----
+     Noto Sans and Roboto Condensed have no Bangla glyphs, so Noto Sans Bengali sits second in both
+     stacks: Bangla text falls through to it instead of the browser's default font. */
+  --font-body: 'Noto Sans', 'Noto Sans Bengali', -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Roboto Condensed', 'Noto Sans Bengali', 'Arial Narrow', Arial, sans-serif;
+
+  /* ---- Type: sizes ----
+     body 14, subtitle 16, h1 64 are the brief. h1 is fluid: 64px from ~1000px wide, shrinking on
+     phones so a long title does not overflow. h2/h3/small are proposed, in proportion. */
+  --fs-small: 12px;
+  --fs-body: 14px;
+  --fs-subtitle: 16px;
+  --fs-h3: 24px;
+  --fs-h2: clamp(28px, 1.2rem + 2vw, 40px);
+  --fs-h1: clamp(40px, 1.6rem + 3.5vw, 64px);
+
+  /* ---- Type: weights and leading ---- */
+  --fw-regular: 400;
+  --fw-subtitle: 600;
+  --fw-title: 700;
+  --lh-body: 1.6;
+  --lh-title: 1.05;
+
+  /* ---- Shape, depth, motion (carried over from the store) ---- */
+  --bcat-radius: 10px;
+  --bcat-shadow: 0 1px 2px rgba(12, 9, 5, 0.06), 0 6px 18px rgba(12, 9, 5, 0.07);
+  --bcat-ease: cubic-bezier(0.22, 0.8, 0.22, 1);
+
+  /* ---- Spacing (4px base) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+
+  color-scheme: light;
+}
+
+[data-bs-theme='dark'] {
+  --bcat-ink: #f3efe7;
+  --bcat-muted: #a39b8e;
+  --bcat-bg: #15120d;
+  --bcat-surface: #1f1b15;
+  --bcat-line: #39332a;
+  --bcat-edge: #9a927f;
+  --bcat-ok: #4ade80;
+  --bcat-warn: #fbbf24;
+  --bcat-bad: #f87171;
+  --bcat-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+/* ---- Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  background: var(--bcat-bg);
+  color: var(--bcat-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-title);
+  line-height: var(--lh-title);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-subtitle);
+  font-weight: var(--fw-subtitle);
+  line-height: 1.5;
+}
+
+small,
+.small {
+  font-size: var(--fs-small);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bcat-yellow);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the store's form, so phones with battery saver do not lose every animation.
+   Only a mouse-and-hover device honours the preference. */
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

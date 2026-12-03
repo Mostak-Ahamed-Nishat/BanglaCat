@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BanglaCAT Design System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Roboto+Condensed:wght@700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    .wrap { max-width: 1100px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-24); }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-12); }
+    .toggle { min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--bcat-edge); border-radius: var(--bcat-radius); background: var(--bcat-surface); color: var(--bcat-ink); cursor: pointer; font-weight: 600; }
+    section { margin-top: var(--sp-12); }
+    section > .label { font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .08em; color: var(--bcat-muted); margin-bottom: var(--sp-4); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .sw { border: 1px solid var(--bcat-line); border-radius: var(--bcat-radius); overflow: hidden; background: var(--bcat-surface); }
+    .sw i { display: block; height: 64px; border-bottom: 1px solid var(--bcat-line); }
+    .sw div { padding: var(--sp-2) var(--sp-3); }
+    .sw b { display: block; font-size: var(--fs-body); }
+    .sw span { font-size: var(--fs-small); color: var(--bcat-muted); }
+    .card { background: var(--bcat-surface); border: 1px solid var(--bcat-line); border-radius: var(--bcat-radius); box-shadow: var(--bcat-shadow); padding: var(--sp-6); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+    .btn { min-height: 44px; padding: 0 var(--sp-6); border-radius: var(--bcat-radius); border: 1px solid transparent; font-weight: 700; font-size: var(--fs-body); cursor: pointer; transition: transform .2s var(--bcat-ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--bcat-yellow); color: var(--bcat-black); }
+    .btn-dark { background: var(--bcat-black); color: #fff; border-color: var(--bcat-edge); }
+    .btn-line { background: transparent; color: var(--bcat-ink); border-color: var(--bcat-edge); }
+    .spec { color: var(--bcat-muted); font-size: var(--fs-small); margin-top: var(--sp-2); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="subtitle">BanglaCAT · Design System</span>
+    <button class="toggle" id="t" type="button">Light / Dark</button>
+  </div>
+
+  <h1>Bangladesh Runs On It.</h1>
+  <p class="subtitle" style="margin-top:var(--sp-4)">Noto Sans 16px / 600: subtitle sits under the big title.</p>
+  <p style="max-width:60ch;margin-top:var(--sp-3)">Regular text is Noto Sans 14px. BanglaCat is the authorized Caterpillar dealer in Bangladesh. বাংলা লেখা Noto Sans Bengali-তে দেখাবে: বাংলাদেশ চলে এর উপর ভর করে।</p>
+
+  <section>
+    <div class="label">Type scale</div>
+    <div class="card">
+      <h1>Heading 1</h1><div class="spec">Roboto Condensed · 700 · 64px (fluid, min 40px on phones)</div>
+      <h2 style="margin-top:var(--sp-6)">Heading 2</h2><div class="spec">Roboto Condensed · 700 · 40px (proposed)</div>
+      <h3 style="margin-top:var(--sp-6)">Heading 3</h3><div class="spec">Roboto Condensed · 700 · 24px (proposed)</div>
+      <p class="subtitle" style="margin-top:var(--sp-6)">Subtitle</p><div class="spec">Noto Sans · 600 · 16px</div>
+      <p style="margin-top:var(--sp-6)">Body text</p><div class="spec">Noto Sans · 400 · 14px · line-height 1.6</div>
+      <p class="small" style="margin-top:var(--sp-6)">Small text</p><div class="spec">Noto Sans · 400 · 12px (proposed)</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Brand colour</div>
+    <div class="grid">
+      <div class="sw"><i style="background:var(--bcat-yellow)"></i><div><b>Yellow</b><span>--bcat-yellow #fab600</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-black)"></i><div><b>Black</b><span>--bcat-black #0c0905</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Surfaces and text (flip in dark mode)</div>
+    <div class="grid">
+      <div class="sw"><i style="background:var(--bcat-bg)"></i><div><b>Background</b><span>--bcat-bg</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-surface)"></i><div><b>Surface</b><span>--bcat-surface</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-ink)"></i><div><b>Ink</b><span>--bcat-ink</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-muted)"></i><div><b>Muted</b><span>--bcat-muted</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-line)"></i><div><b>Line</b><span>--bcat-line</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-edge)"></i><div><b>Edge</b><span>--bcat-edge</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Status</div>
+    <div class="grid">
+      <div class="sw"><i style="background:var(--bcat-ok)"></i><div><b>OK</b><span>--bcat-ok</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-warn)"></i><div><b>Warn</b><span>--bcat-warn</span></div></div>
+      <div class="sw"><i style="background:var(--bcat-bad)"></i><div><b>Bad</b><span>--bcat-bad</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Buttons (44px hit area)</div>
+    <div class="row">
+      <button class="btn btn-primary" type="button">Register</button>
+      <button class="btn btn-dark" type="button">Login</button>
+      <button class="btn btn-line" type="button">WhatsApp</button>
+    </div>
+  </section>
+</div>
+<script>
+  var r = document.documentElement;
+  document.getElementById('t').onclick = function () {
+    r.setAttribute('data-bs-theme', r.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+/* In the base layer, so its element rules (a { color: inherit }, h1 sizes) never beat a utility class. */
+@import '../design-system/tokens.css' layer(base);
+
+/* Dark variant follows the same switch as the store and tokens.css: <html data-bs-theme="dark">. */
+@custom-variant dark (&:where([data-bs-theme='dark'], [data-bs-theme='dark'] *));
+
+/* Tailwind utilities backed by the design-system variables, so they flip with the theme.
+   `inline` makes utilities read var(--bcat-*) at use time instead of freezing the value. */
+@theme inline {
+  --color-brand-yellow: var(--bcat-yellow);
+  --color-brand-black: var(--bcat-black);
+  --color-ink: var(--bcat-ink);
+  --color-muted: var(--bcat-muted);
+  --color-canvas: var(--bcat-bg);
+  --color-surface: var(--bcat-surface);
+  --color-line: var(--bcat-line);
+  --color-edge: var(--bcat-edge);
+  --color-ok: var(--bcat-ok);
+  --color-warn: var(--bcat-warn);
+  --color-bad: var(--bcat-bad);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+
+  --text-small: var(--fs-small);
+  --text-body: var(--fs-body);
+  --text-subtitle: var(--fs-subtitle);
+  --text-h3: var(--fs-h3);
+  --text-h2: var(--fs-h2);
+  --text-h1: var(--fs-h1);
+
+  --radius-card: var(--bcat-radius);
+  --shadow-card: var(--bcat-shadow);
+  --ease-heavy: var(--bcat-ease);
+}
+
+/* Ticker: content is rendered twice, so sliding by half its width loops without a seam. */
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* Floating call button: spreading ring + icon blink */
+  @keyframes call-ring {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    80%  { transform: scale(1.9); opacity: 0;   }
+    100% { transform: scale(1.9); opacity: 0;   }
+  }
+
+  @keyframes call-blink {
+    0%, 45%, 55%, 100% { opacity: 1;   }
+    50%                 { opacity: 0.3; }
+  }
+
+  @keyframes top-bounce {
+    0%, 100% { transform: translateY(0);    }
+    50%      { transform: translateY(-4px); }
+  }
+}
+
+/* Lenis: standard rules so smooth scroll and native overflow areas coexist. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
