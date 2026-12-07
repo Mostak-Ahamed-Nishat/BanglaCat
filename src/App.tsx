@@ -4,6 +4,7 @@ import DivisionGrid from './components/DivisionGrid'
 import TrustStrip from './components/TrustStrip'
 import VerifiedAccount from './components/VerifiedAccount'
 import ProductGroups from './components/ProductGroups'
+import ItemTypeLogos from './components/ItemTypeLogos'
 import Divisions from './components/Divisions'
 import AfterSales from './components/AfterSales'
 import OurPromise from './components/OurPromise'
@@ -25,6 +26,7 @@ const App = () => {
         <Hero />
         <DivisionGrid />
         <TrustStrip />
+        <ItemTypeLogos />
         <VerifiedAccount />
         <ProductGroups />
         <Divisions />

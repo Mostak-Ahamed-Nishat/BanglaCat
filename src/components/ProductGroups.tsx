@@ -4,7 +4,7 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {useLang} from '../hooks/useLang'
 import {reducedMotion} from '../hooks/useSmoothScroll'
 import {PRODUCT_GROUPS} from '../data/productGroups'
-import {ArrowRight, ProductGroupIcon} from './icons'
+import {ArrowRight} from './icons'
 import LoginModal from './LoginModal'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -160,14 +160,7 @@ const ProductGroups = () => {
                 <li key={g.key} className='pg-card [grid-area:1/1] will-change-transform'>
                   <article className='group flex h-full flex-col overflow-hidden rounded-card border border-line bg-canvas transition-[translate,box-shadow] duration-500 ease-heavy hover:-translate-y-1.5 hover:shadow-card'>
                     <div className='relative grid aspect-4/3 place-items-center overflow-hidden bg-brand-black'>
-                      {g.image ? (
-                        <img src={g.image} alt='' draggable={false} className='size-full object-cover transition-transform duration-700 ease-heavy group-hover:scale-105' />
-                      ) : (
-                        <>
-                          <span aria-hidden='true' className='absolute inset-0 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgba(255,193,7,.07)_14px_16px)]' />
-                          <ProductGroupIcon name={g.key} className='relative size-24 text-brand-yellow transition-transform duration-700 ease-heavy group-hover:scale-110 md:size-28' />
-                        </>
-                      )}
+                      <img src={g.image} alt='' loading='lazy' draggable={false} className='size-full object-cover transition-transform duration-700 ease-heavy group-hover:scale-105' />
                     </div>
                     <div className='flex flex-1 flex-col p-5 md:p-6'>
                       <h3 className='font-display text-[20px] leading-tight font-bold'>{t(g.name)}</h3>
